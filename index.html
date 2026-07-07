@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOZ BOT — Site Oficial</title>
+<style>
+  :root{
+    --bg: #0b1110;
+    --bg-alt: #0f1a17;
+    --panel: #121f1c;
+    --line: rgba(37, 211, 102, 0.18);
+    --green: #25D366;
+    --green-dark: #128C4A;
+    --text: #eaf2ee;
+    --muted: #90a49c;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(37,211,102,0.08), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(37,211,102,0.05), transparent 35%),
+      var(--bg);
+    color:var(--text);
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* Header */
+  header{
+    padding: 60px 20px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(37,211,102,0.03) 0px, rgba(37,211,102,0.03) 1px, transparent 1px, transparent 40px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    color:var(--green);
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--green);
+    margin-right:8px;
+    box-shadow:0 0 8px var(--green);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+  h1{
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    background:linear-gradient(180deg, #ffffff 10%, var(--green) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:1rem;
+    margin-top:10px;
+    font-family: var(--mono);
+  }
+
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding: 50px 20px 90px;
+  }
+
+  section{margin-bottom:56px;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 26px;
+  }
+
+  .lead p{
+    font-size:1.05rem;
+    color:#dbe8e2;
+    margin-bottom:14px;
+  }
+  .lead p:last-child{margin-bottom:0;}
+
+  .cta-wrap{
+    text-align:center;
+    margin-top:34px;
+  }
+  .btn-join{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(135deg, var(--green), var(--green-dark));
+    color:#04150c;
+    font-weight:700;
+    font-size:1.05rem;
+    padding:16px 38px;
+    border-radius:50px;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-join:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(37,211,102,0.5);
+  }
+  .btn-join svg{width:20px; height:20px; fill:#04150c;}
+
+  .section-title{
+    font-family: var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .versions{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:16px;
+  }
+  .version-card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+  }
+  .version-card .v{
+    font-family:var(--mono);
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--green);
+  }
+  .version-card .label{
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .teaser{
+    margin-top:18px;
+    font-size:0.95rem;
+    color:var(--muted);
+    text-align:center;
+    font-style:italic;
+  }
+
+  .contacts{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    flex-wrap:wrap;
+  }
+  .contact-name{
+    font-weight:700;
+    font-size:1.02rem;
+  }
+  .contact-number{
+    font-family:var(--mono);
+    font-size:0.82rem;
+    color:var(--muted);
+    display:block;
+    margin-top:2px;
+  }
+  .btn-contact{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:transparent;
+    border:1.5px solid var(--green);
+    color:var(--green);
+    font-weight:600;
+    font-size:0.88rem;
+    padding:10px 18px;
+    border-radius:30px;
+    white-space:nowrap;
+    transition: background .15s ease, color .15s ease;
+    cursor:pointer;
+  }
+  .btn-contact:hover{
+    background:var(--green);
+    color:#04150c;
+  }
+  .btn-contact svg{width:15px; height:15px; fill:currentColor;}
+
+  .download-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+  }
+  .download-card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 18px;
+  }
+  .download-card .v{
+    font-family:var(--mono);
+    font-size:1.6rem;
+    font-weight:800;
+    color:var(--green);
+    margin-bottom:6px;
+  }
+  .download-card .btn-join{
+    padding:12px 22px;
+    font-size:0.92rem;
+    width:100%;
+    justify-content:center;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    border-top:1px solid var(--line);
+  }
+  footer .tag{
+    font-family:var(--mono);
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--green);
+  }
+  footer .msg{
+    color:var(--muted);
+    margin-top:8px;
+    font-size:0.95rem;
+  }
+
+  @media (max-width:520px){
+    .versions{grid-template-columns:1fr;}
+    .download-grid{grid-template-columns:1fr;}
+    .contact-row{flex-direction:column; align-items:flex-start;}
+    .btn-contact{width:100%; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow"><span class="dot"></span>SITE OFICIAL</div>
+  <h1>MOZ BOT</h1>
+  <div class="sub">// atualizações, previews e novidades do bot</div>
+</header>
+
+<main>
+
+  <section class="lead card">
+    <p>Olá meu mn 👋 Aqui é o site oficial do <strong>Moz Bot</strong>.</p>
+    <p>Neste site divulgamos as novas atualizações do Moz Bot e um preview de como está o bot.</p>
+  </section>
+
+  <section class="cta-wrap">
+    <a class="btn-join" href="https://whatsapp.com/channel/0029Vb8686JG3R3r2xiXcx1p" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58ZM12.06 18.4h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.62 6.62 0 1 1 5.6 3.09Zm3.63-4.96c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.15-.42.05-.2-.1-.83-.3-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.37c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.62 0 .96.7 1.88.8 2.01.1.13 1.37 2.1 3.32 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24Z"/></svg>
+      Entrar no canal
+    </a>
+  </section>
+
+  <section>
+    <div class="section-title">Versões</div>
+    <div class="versions">
+      <div class="version-card">
+        <div class="v">1V</div>
+        <div class="label">Moz Bot</div>
+      </div>
+      <div class="version-card">
+        <div class="v">2V</div>
+        <div class="label">Moz Bot</div>
+      </div>
+    </div>
+    <div class="teaser">Cada versão tem novidades 😙 quem sabe que na nova versão não terá mais submenus 🫢</div>
+  </section>
+
+  <section>
+    <div class="section-title">Contactos dos colaboradores</div>
+    <div class="contacts">
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">Dário</span>
+          <span class="contact-number">+258 84 502 3319</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258845023319" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar Dário
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">Jinhox007</span>
+          <span class="contact-number">+258 84 625 7059</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258846257059" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar Jinhox007
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">Thebest</span>
+          <span class="contact-number">+258 84 888 1576</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258848881576" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar Thebest
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">FLUPY</span>
+          <span class="contact-number">+258 84 679 3943</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258846793943" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar FLUPY
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">Trader</span>
+          <span class="contact-number">+351 924 826 851</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/351924826851" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar Trader
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">The Wolfe</span>
+          <span class="contact-number">+258 87 418 7399</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258874187399" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar The Wolfe
+        </a>
+      </div>
+
+      <div class="contact-row">
+        <div>
+          <span class="contact-name">Thabisso</span>
+          <span class="contact-number">+258 86 926 9244</span>
+        </div>
+        <a class="btn-contact" href="https://wa.me/258869269244" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58Z"/></svg>
+          Contactar Thabisso
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Downloads</div>
+    <div class="card" style="text-align:center;">
+      <p style="color:#dbe8e2; margin-bottom:22px;">As versões atuais link direto Mediafire 👇</p>
+
+      <div class="download-grid">
+        <div class="download-card">
+          <div class="v">V1</div>
+          <p style="color:var(--muted); font-size:0.85rem; margin-bottom:16px;">Baixar o arquivo 👇</p>
+          <a class="btn-join" href="https://www.mediafire.com/file/c8ey4kldrmg58fd/moz_bot.zip/file" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.59l3.3-3.3 1.41 1.42L12 17.41l-4.71-4.7 1.41-1.42 3.3 3.3V3h2ZM5 19h14v2H5v-2Z"/></svg>
+            Baixar o arquivo
+          </a>
+        </div>
+
+        <div class="download-card">
+          <div class="v">V2</div>
+          <p style="color:var(--muted); font-size:0.85rem; margin-bottom:16px;">Baixar o arquivo 👇</p>
+          <a class="btn-join" href="https://www.mediafire.com/file/oxv8r4s1dnko0us/moz_bots-v2.0.1-1.zip/file" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.59l3.3-3.3 1.41 1.42L12 17.41l-4.71-4.7 1.41-1.42 3.3 3.3V3h2ZM5 19h14v2H5v-2Z"/></svg>
+            Baixar o arquivo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="tag">#MOZ BOT pra sempre meu mn 😙🫂</div>
+  <div class="msg">Continue apoiado</div>
+</footer>
+
+</body>
+</html>
